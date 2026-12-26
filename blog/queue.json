@@ -1,7 +1,16 @@
 {
   "site": "https://murzzsite.github.io/math-tutor-online",
   "updated": "2026-12-26",
-  "awaiting": [],
+  "awaiting": [
+    {
+      "slug": "pervoe-zanyatie-s-repetitorom-po-matematike",
+      "path": "articles/pervoe-zanyatie-s-repetitorom-po-matematike.md",
+      "title": "Что взять на первое занятие с репетитором по математике",
+      "description": "Какие две работы показать репетитору, что спросить у ребёнка и как понять после первого занятия, с чего стоит начать.",
+      "reading_time": "2 мин чтения",
+      "preview_url": "https://murzzsite.github.io/math-tutor-online/blog/preview/27418cf311bf/pervoe-zanyatie-s-repetitorom-po-matematike/"
+    }
+  ],
   "scheduled": [],
   "published": [
     {
