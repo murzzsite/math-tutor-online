@@ -28,7 +28,7 @@
   "previewSecret": "19d67a1b27818b99",
   "theme": {
     "ink": "var(--ink)",
-    "soft": "var(--navy-soft)",
+    "soft": "var(--ink-soft)",
     "line": "var(--line)"
   }
 }

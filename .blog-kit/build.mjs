@@ -71,7 +71,7 @@ const fixUrl = u => {
 };
 function inline(raw) {
   const codes = [];
-  let s = raw.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
+  let s = raw.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `^@${codes.length - 1}^@`; });
   s = esc(s);
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, a, u) => `<img src="${esc(fixUrl(u.replace(/&amp;/g, '&')))}" alt="${a}" loading="lazy">`);
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
@@ -79,7 +79,7 @@ function inline(raw) {
     return `<a href="${esc(fixUrl(u))}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
-  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(codes[i])}</code>`);
+  return s.replace(/^@(\d+)^@/g, (_, i) => `<code>${esc(codes[i])}</code>`);
 }
 function md(src) {
   const lines = src.replace(/\r/g, '').split('\n'); const out = []; const toc = [];
@@ -132,7 +132,7 @@ function loadChrome() {
   metrika = (indexHtml.match(/<!--\s*Yandex\.Metrika counter\s*-->[\s\S]*?<!--\s*\/Yandex\.Metrika counter\s*-->/i) || [''])[0];
   hitScript = (indexHtml.match(/<script>\(function\(\)\{try\{var u="https:\/\/lead-relay[^"]*\/hit"[\s\S]*?<\/script>/) || [''])[0];
   headLinks = (indexHtml.match(/<head>([\s\S]*?)<\/head>/i)?.[1].match(/<link[^>]+>/gi) || [])
-    .filter(t => /rel="(icon|preconnect|stylesheet|apple-touch-icon)"/.test(t)).map(rewrite).join('\n');
+    .filter(t => !t.includes('/blog/blog.css') && !t.includes('"blog/blog.css') && /rel="(icon|preconnect|stylesheet|apple-touch-icon)"/.test(t)).map(rewrite).join('\n');
   themeColor = (indexHtml.match(/<meta name="theme-color"[^>]*>/i) || [''])[0];
   hasScript = /<script[^>]+src="script\.js"/.test(indexHtml);
 }
@@ -158,7 +158,7 @@ ${ogImage ? `<meta property="og:image" content="${ogImage}">` : ''}
 <link rel="alternate" type="application/rss+xml" title="${esc(CFG.siteName)} — блог" href="${SITE}/feed.xml">
 ${themeColor}
 ${headLinks}
-<link rel="stylesheet" href="${BASE}/blog/blog.css">
+<link rel="stylesheet" href="${BASE}/blog/blog.css?v=contrast">
 ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join('\n')}
 </head>
 <body class="${bodyClass}">

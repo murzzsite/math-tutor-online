@@ -1,6 +1,6 @@
 /* Стили блога. Цвета берутся из палитры сайта: install.mjs прописывает --b-* в blog.config.json (theme). */
 :root { --b-bg: #fff; --b-surface: #fff; --b-ink: #18181b; --b-text: #2b2b30; --b-soft: #6b6b73; --b-line: #e5e5e5; --b-accent: #2563eb; --b-accent-soft: #eef3ff; --b-radius: 16px; }
-.blog { padding: 112px 0 72px; background: var(--b-bg); color: var(--b-text); }
+.blog { padding: 56px 0 72px; background: var(--b-bg); color: var(--b-text); }
 .blog > section, .blog > article { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
 .b-crumbs { display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--b-soft); margin-bottom: 22px; }
 .b-crumbs a { color: var(--b-soft); text-decoration: none; }
@@ -82,7 +82,7 @@
 
 @media (max-width: 960px) { .b-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) {
-  .blog { padding: 92px 0 48px; }
+  .blog { padding: 34px 0 48px; }
   .b-grid { grid-template-columns: 1fr; gap: 18px; }
   .b-content { font-size: 17px; }
   .b-lead { font-size: 17px; }
@@ -91,4 +91,4 @@
 }
 
 /* тема сайта */
-:root{--b-ink:var(--ink);--b-soft:var(--navy-soft);--b-line:var(--line)}
+:root{--b-ink:var(--ink);--b-soft:var(--ink-soft);--b-line:var(--line)}
